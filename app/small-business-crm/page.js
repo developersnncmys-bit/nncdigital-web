@@ -1,4 +1,5 @@
 import MarketingPage from '@/components/marketing/MarketingPage'
+import { softwareApplication } from '@/lib/schema'
 
 // NNC Small Business CRM landing page.
 //
@@ -10,6 +11,13 @@ export const metadata = {
     "Manage leads, sales pipelines, WhatsApp conversations and GST invoices with NNC Digital's Small Business CRM Software. Explore plans and book a demo.",
   alternates: { canonical: '/small-business-crm/' },
 }
+
+const PRODUCT_SCHEMA = softwareApplication({
+  name: 'NNC Small Business CRM',
+  description:
+    "Manage leads, sales pipelines, WhatsApp conversations and GST invoices with NNC Digital's Small Business CRM Software.",
+  url: '/small-business-crm/',
+})
 
 const PAGE = {
   breadcrumb: [
@@ -290,5 +298,5 @@ const PAGE = {
 }
 
 export default function Page() {
-  return <MarketingPage page={PAGE} />
+  return <MarketingPage page={{ ...PAGE, schema: PRODUCT_SCHEMA }} />
 }

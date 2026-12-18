@@ -46,6 +46,7 @@ const HREF = {
   'Training Institutes CRM': '/multi-center-training-institutes-crm/',
   'Car Studio CRM': '/car-studio-crm/',
   'Small Business CRM': '/small-business-crm/',
+  'Sales CRM': '/sales-crm/',
   Pricing: '/pricing',
   // Industries
   'Sales teams': '/industries/sales-teams',

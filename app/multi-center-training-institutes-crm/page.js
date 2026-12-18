@@ -1,4 +1,5 @@
 import MarketingPage from '@/components/marketing/MarketingPage'
+import { softwareApplication } from '@/lib/schema'
 
 const img = (src, alt) => ({ type: 'image', src, alt })
 
@@ -326,6 +327,13 @@ export const metadata = {
   alternates: { canonical: '/multi-center-training-institutes-crm/' },
 }
 
+const PRODUCT_SCHEMA = softwareApplication({
+  name: 'NNC CRM for Training Institutes',
+  description:
+    "Manage student leads, admissions, courses and branches with NNC Digital's CRM for Training Institutes. Combines Education CRM and LMS features in one platform.",
+  url: '/multi-center-training-institutes-crm/',
+})
+
 export default function Page() {
-  return <MarketingPage page={PAGE} />
+  return <MarketingPage page={{ ...PAGE, schema: PRODUCT_SCHEMA }} />
 }

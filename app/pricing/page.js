@@ -2,7 +2,9 @@ import PlanGrid from '@/components/pricing/PlanGrid'
 import ComparisonTable from '@/components/pricing/ComparisonTable'
 import FeatureGridInner from '@/components/marketing/FeatureGridInner'
 import Faq from '@/components/sections/Faq/Faq'
+import JsonLd from '@/components/seo/JsonLd'
 import { pricing } from '@/data/content'
+import { faqPage } from '@/lib/schema'
 import styles from './pricing.module.css'
 
 export const metadata = {
@@ -56,6 +58,7 @@ const FAQ = [
 export default function PricingPage() {
   return (
     <main className={styles.page}>
+      <JsonLd data={faqPage(FAQ)} />
       <header className={`container ${styles.head}`}>
         <span className={styles.kicker}>/ Pricing</span>
         <h1 className={styles.title}>

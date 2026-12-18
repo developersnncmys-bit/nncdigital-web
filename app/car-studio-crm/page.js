@@ -1,4 +1,5 @@
 import MarketingPage from '@/components/marketing/MarketingPage'
+import { softwareApplication } from '@/lib/schema'
 
 // NNC Car Studio CRM landing page.
 //
@@ -14,6 +15,17 @@ export const metadata = {
     "Manage bookings, quotations, job cards, billing and branches with NNC Digital's Car Studio CRM. Explore car detailing management features and book a demo.",
   alternates: { canonical: '/car-studio-crm/' },
 }
+
+// Studio plan is the entry offer; declare it so the per-product
+// SoftwareApplication is eligible for price-based rich results.
+const PRODUCT_SCHEMA = softwareApplication({
+  name: 'NNC Car Studio CRM',
+  description:
+    "Manage bookings, quotations, job cards, billing and branches with NNC Digital's Car Studio CRM Software for detailing studios and car care chains.",
+  url: '/car-studio-crm/',
+  price: '3999',
+  priceNote: 'Studio plan · one branch · up to 8 users · billed annually. 18% GST extra.',
+})
 
 const PAGE = {
   breadcrumb: [
@@ -297,5 +309,5 @@ const PAGE = {
 }
 
 export default function Page() {
-  return <MarketingPage page={PAGE} />
+  return <MarketingPage page={{ ...PAGE, schema: PRODUCT_SCHEMA }} />
 }

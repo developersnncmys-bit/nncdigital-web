@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import MarketingPage from '@/components/marketing/MarketingPage'
 import { CATEGORIES } from '@/data/pages'
+import { article } from '@/lib/schema'
 
 const CATEGORY = 'caseStudies'
 
@@ -24,5 +25,11 @@ export default async function Page({ params }) {
   const { slug } = await params
   const p = CATEGORIES[CATEGORY][slug]
   if (!p) notFound()
-  return <MarketingPage page={p} />
+  const schema = article({
+    title: p.metaTitle || p.hero?.title,
+    description: p.metaDescription,
+    url: `/case-studies/${slug}/`,
+    image: p.hero?.media?.src || p.img,
+  })
+  return <MarketingPage page={{ ...p, schema }} />
 }

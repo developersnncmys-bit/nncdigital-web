@@ -15,7 +15,18 @@
 
 import { useState } from 'react'
 import Icon from '@/components/ui/Icon/Icon'
+import { SALES_MOCKUPS } from './SalesMockups'
+import { MANUFACTURING_MOCKUPS } from './ManufacturingMockups'
 import styles from './FeatureTabs.module.css'
+
+// Registry of SVG mockup components addressable by name via
+// `media: { type: 'component', name: '...' }` on a tab. Separate from
+// MarketingPage's HERO_COMPONENTS because these fit the feature-tab panel
+// (full-width card), not the framed glass hero.
+const MEDIA_COMPONENTS = {
+  ...SALES_MOCKUPS,
+  ...MANUFACTURING_MOCKUPS,
+}
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -81,32 +92,43 @@ export default function FeatureTabs({ block }) {
               </ul>
             )}
           </div>
-          {active.media && (
-            <div className={styles.panelMedia}>
-              {active.media.blurLogo && <div className={styles.logoBlur} aria-hidden="true" />}
-              {/\.(mp4|webm|mov)(\?|$)/i.test(active.media.src) ? (
-                <video
-                  key={active.media.src /* force reload when tab switches */}
-                  className={styles.mediaImg}
-                  src={active.media.src}
-                  poster={active.media.poster || undefined}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  aria-label={active.media.alt || ''}
-                />
-              ) : (
-                <img
-                  src={active.media.src}
-                  alt={active.media.alt || ''}
-                  loading="lazy"
-                  className={styles.mediaImg}
-                />
-              )}
-            </div>
-          )}
+          {active.media && (() => {
+            // Component mockups (SVG dashboard renders) opt out of the
+            // `panelMedia` frame — they already supply their own window
+            // chrome + shadow, so wrapping in another card double-frames them.
+            if (active.media.type === 'component') {
+              const Cmp = MEDIA_COMPONENTS[active.media.name]
+              return Cmp ? (
+                <div className={styles.panelMediaBare}><Cmp /></div>
+              ) : null
+            }
+            return (
+              <div className={styles.panelMedia}>
+                {active.media.blurLogo && <div className={styles.logoBlur} aria-hidden="true" />}
+                {/\.(mp4|webm|mov)(\?|$)/i.test(active.media.src) ? (
+                  <video
+                    key={active.media.src /* force reload when tab switches */}
+                    className={styles.mediaImg}
+                    src={active.media.src}
+                    poster={active.media.poster || undefined}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    aria-label={active.media.alt || ''}
+                  />
+                ) : (
+                  <img
+                    src={active.media.src}
+                    alt={active.media.alt || ''}
+                    loading="lazy"
+                    className={styles.mediaImg}
+                  />
+                )}
+              </div>
+            )
+          })()}
         </div>
       </div>
     </section>

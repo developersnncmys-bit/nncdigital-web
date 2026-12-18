@@ -158,6 +158,21 @@
   background: var(--paper);
   box-shadow: var(--sh);
 }
+/* Bare container for component mockups that supply their own window chrome
+   (e.g., Sales CRM SVG dashboards). Keeps grid alignment with .panelMedia
+   but drops the second card frame so corners and shadows aren't doubled.
+   A fixed min-height locks every mockup to the same visual size regardless
+   of its internal content density; `align-items: stretch` + `flex-direction:
+   column` lets the Frame expand to fill the slot. */
+.panelMediaBare {
+  position: relative;
+  width: 100%;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 460px;
+}
 /* Opt-in overlay to blur the top-left corner of the dashboard recordings
    where the source studio's own logo is visible. Enabled via
    `media.blurLogo: true` on the tab config. */

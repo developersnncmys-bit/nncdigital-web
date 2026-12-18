@@ -124,6 +124,24 @@ export const products = [
       { label: 'Reports', href: '/small-business-crm/#reports' },
     ],
   },
+  {
+    key: 'sales-crm',
+    name: 'NNC Sales CRM',
+    shortName: 'Sales CRM',
+    description:
+      'For sales teams juggling leads across phone, WhatsApp and the web — one pipeline, one follow-up list, one forecast. Keeps every deal moving.',
+    href: '/sales-crm/',
+    exploreLabel: 'Explore Sales CRM',
+    icon: 'pipeline',
+    media: { src: '/img/industries/sales-hero.webp', alt: 'NNC Sales CRM pipeline view' },
+    subItems: [
+      { label: 'Pipeline', href: '/sales-crm/#pipeline' },
+      { label: 'Lead management', href: '/sales-crm/#leads' },
+      { label: 'Forecasting', href: '/sales-crm/#forecast' },
+      { label: 'WhatsApp selling', href: '/sales-crm/#whatsapp' },
+      { label: 'Pricing', href: '/pricing' },
+    ],
+  },
 ]
 
 // Extra items shown below the product list in the drawer's left column.
@@ -329,6 +347,7 @@ export const footer = {
         'Training Institutes CRM',
         'Car Studio CRM',
         'Small Business CRM',
+        'Sales CRM',
         'Pricing',
       ],
     },

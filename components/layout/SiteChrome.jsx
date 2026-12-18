@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation'
 import Navbar from '@/components/layout/Navbar/Navbar'
 import Footer from '@/components/layout/Footer/Footer'
+import KeywordCloud from '@/components/layout/KeywordCloud/KeywordCloud'
 import TrialModal from '@/components/trial/TrialModal'
 import HelpBot from '@/components/chat/HelpBot'
 import TravelChatBot from '@/components/travel/TravelChatBot'
@@ -76,6 +77,7 @@ export default function SiteChrome({ children }) {
       <Navbar />
       {children}
 
+      <KeywordCloud />
       <Footer />
 
       {/* The WhatsApp chat + Call FAB stack: sticky launchers in the bottom-right

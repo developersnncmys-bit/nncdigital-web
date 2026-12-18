@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation'
 import BlogPost from '@/components/blog/BlogPost'
+import JsonLd from '@/components/seo/JsonLd'
 import { POSTS, POSTS_BY_SLUG } from '@/data/blog'
+import { blogPosting, breadcrumbList } from '@/lib/schema'
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }))
@@ -27,5 +29,19 @@ export default async function Page({ params }) {
   // "Keep reading" surfaces up to 3 other posts, most recent first.
   const related = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3)
 
-  return <BlogPost post={post} related={related} />
+  const schema = [
+    breadcrumbList([
+      { label: 'Home', href: '/' },
+      { label: 'Blog', href: '/blog' },
+      { label: post.metaTitle || post.title },
+    ]),
+    blogPosting(post),
+  ]
+
+  return (
+    <>
+      <JsonLd data={schema} />
+      <BlogPost post={post} related={related} />
+    </>
+  )
 }

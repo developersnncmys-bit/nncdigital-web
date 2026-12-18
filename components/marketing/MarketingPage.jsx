@@ -1,5 +1,7 @@
 import Breadcrumbs from '@/components/ui/Breadcrumbs/Breadcrumbs'
 import Icon from '@/components/ui/Icon/Icon'
+import JsonLd from '@/components/seo/JsonLd'
+import { breadcrumbList, faqPage } from '@/lib/schema'
 import DataCaptureFlow from './DataCaptureFlow'
 import FeatureGridInner from './FeatureGridInner'
 import LeadCaptureGraphic from './LeadCaptureGraphic'
@@ -7,7 +9,9 @@ import PlansBlock from './PlansBlock'
 import CompareTable from './CompareTable'
 import CRMDashboard from './CRMDashboard'
 import TrainingInstitutesDashboard from './TrainingInstitutesDashboard'
+import SalesDashboard from './SalesDashboard'
 import IndustrySwitcher from './IndustrySwitcher'
+import { MANUFACTURING_MOCKUPS } from './ManufacturingMockups'
 import TestimonialsCarousel from './TestimonialsCarousel'
 import FeatureTabs from './FeatureTabs'
 import Testimonial from './Testimonial'
@@ -24,13 +28,19 @@ function TrainingInstitutesDashboardFlat() {
 function CRMDashboardFlat() {
   return <CRMDashboard flat showFloats={false} compact />
 }
+function SalesDashboardFlat() {
+  return <SalesDashboard flat showFloats={false} compact />
+}
 
 const HERO_COMPONENTS = {
   crmDashboard: CRMDashboard,
   crmDashboardFlat: CRMDashboardFlat,
   trainingInstitutesDashboard: TrainingInstitutesDashboard,
   trainingInstitutesDashboardFlat: TrainingInstitutesDashboardFlat,
+  salesDashboard: SalesDashboard,
+  salesDashboardFlat: SalesDashboardFlat,
   industrySwitcher: IndustrySwitcher,
+  ...MANUFACTURING_MOCKUPS,
 }
 
 function HeroComponent({ name }) {
@@ -395,8 +405,20 @@ export default function MarketingPage({ page }) {
   // of the media box. In the default 51% media column that reads cramped.
   // Any hero that opts into the framed treatment gets the wider column.
   const mediaWidePref = hasMedia && page.hero.media.framed
+
+  // Auto-emit BreadcrumbList from the trail and FAQPage from any FAQ block
+  // that's actually rendered. Keeps the schema in lockstep with what the
+  // visitor sees, so Google never reads a Question that isn't on the page.
+  const faqBlock = (page.blocks || []).find((b) => b.type === 'faq')
+  const schema = [
+    breadcrumbList(page.breadcrumb),
+    faqBlock ? faqPage(faqBlock.items) : null,
+    ...(Array.isArray(page.schema) ? page.schema : page.schema ? [page.schema] : []),
+  ]
+
   return (
     <main>
+      <JsonLd data={schema} />
       <section className={`${styles.heroWrap} ${hasMedia ? '' : styles.heroCentered}`}>
         <div className="container">
           <Breadcrumbs items={page.breadcrumb} />
