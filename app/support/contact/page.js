@@ -7,6 +7,7 @@ export const metadata = {
   title: 'Contact Support | NNC CRM',
   description:
     'Need help? Reach the NNC support team by email, WhatsApp or phone. We respond fast.',
+  alternates: { canonical: '/support/contact/' },
 }
 
 const METHODS = [

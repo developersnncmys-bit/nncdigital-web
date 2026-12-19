@@ -34,7 +34,7 @@ export const contact = {
   enquiryEmail: 'info@nakshatranamahacreations.com',
 
   website: 'nncdigital.co.in',
-  websiteHref: 'https://nncdigital.co.in/',
+  websiteHref: 'https://www.nncdigital.co.in/',
 }
 
 // Role addresses, which are intentionally distinct rather than inconsistent.

@@ -12,6 +12,10 @@ import TrainingInstitutesDashboard from './TrainingInstitutesDashboard'
 import SalesDashboard from './SalesDashboard'
 import IndustrySwitcher from './IndustrySwitcher'
 import { MANUFACTURING_MOCKUPS } from './ManufacturingMockups'
+import { INDUSTRY_CRM_MOCKUPS } from './IndustryCrmMockups'
+import { INDUSTRY_CRM_TAB_MOCKUPS } from './IndustryCrmTabMockups'
+import { SALES_MOCKUPS } from './SalesMockups'
+import { SALES_TAB_MOCKUPS } from './SalesTabMockups'
 import TestimonialsCarousel from './TestimonialsCarousel'
 import FeatureTabs from './FeatureTabs'
 import Testimonial from './Testimonial'
@@ -41,6 +45,10 @@ const HERO_COMPONENTS = {
   salesDashboardFlat: SalesDashboardFlat,
   industrySwitcher: IndustrySwitcher,
   ...MANUFACTURING_MOCKUPS,
+  ...INDUSTRY_CRM_MOCKUPS,
+  ...INDUSTRY_CRM_TAB_MOCKUPS,
+  ...SALES_MOCKUPS,
+  ...SALES_TAB_MOCKUPS,
 }
 
 function HeroComponent({ name }) {

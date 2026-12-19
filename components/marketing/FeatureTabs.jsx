@@ -16,7 +16,9 @@
 import { useState } from 'react'
 import Icon from '@/components/ui/Icon/Icon'
 import { SALES_MOCKUPS } from './SalesMockups'
+import { SALES_TAB_MOCKUPS } from './SalesTabMockups'
 import { MANUFACTURING_MOCKUPS } from './ManufacturingMockups'
+import { INDUSTRY_CRM_TAB_MOCKUPS } from './IndustryCrmTabMockups'
 import styles from './FeatureTabs.module.css'
 
 // Registry of SVG mockup components addressable by name via
@@ -25,7 +27,9 @@ import styles from './FeatureTabs.module.css'
 // (full-width card), not the framed glass hero.
 const MEDIA_COMPONENTS = {
   ...SALES_MOCKUPS,
+  ...SALES_TAB_MOCKUPS,
   ...MANUFACTURING_MOCKUPS,
+  ...INDUSTRY_CRM_TAB_MOCKUPS,
 }
 
 const Arrow = () => (

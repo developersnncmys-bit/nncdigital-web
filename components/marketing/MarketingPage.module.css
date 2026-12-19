@@ -468,7 +468,7 @@
   font-size: clamp(30px, 3vw, 42px);
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: var(--navy, #0b5cff);
   line-height: 1.1;
 }
 .statLabel {

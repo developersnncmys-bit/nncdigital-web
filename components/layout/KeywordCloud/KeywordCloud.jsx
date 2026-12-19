@@ -3,7 +3,9 @@ import { salesPages } from '@/data/salesPages'
 import { travelPages, travelPageSlugs } from '@/data/travelPages'
 import { carStudioPages, carStudioPageSlugs } from '@/data/carStudioPages'
 import { smallBusinessPages, smallBusinessPageSlugs } from '@/data/smallBusinessPages'
-import { manufacturingPages, manufacturingPageSlugs } from '@/data/manufacturingPages'
+// Manufacturing keyword pages paused 2026-12-18 — revive by uncommenting
+// the import + manufacturingLinks + manufacturing group below.
+// import { manufacturingPages, manufacturingPageSlugs } from '@/data/manufacturingPages'
 
 // Sitewide keyword interlinking block. Renders just above the Footer on every
 // page via SiteChrome. The goal is SEO: distribute PageRank to every keyword
@@ -56,13 +58,13 @@ const CAR_STUDIO_SLUGS_ORDERED = carStudioPageSlugs
 const SMALL_BUSINESS_SLUGS_ORDERED = smallBusinessPageSlugs
 
 const INDUSTRY_LINKS = [
-  { label: 'CRM for Sales Teams', href: '/industries/sales-teams' },
-  { label: 'CRM for Service Businesses', href: '/industries/service-businesses' },
-  { label: 'Manufacturing CRM', href: '/industries/manufacturing' },
-  { label: 'Retail and Distribution CRM', href: '/industries/retail' },
-  { label: 'Healthcare CRM', href: '/industries/healthcare' },
-  { label: 'Education CRM', href: '/industries/education' },
-  { label: 'Real Estate CRM', href: '/industries/real-estate' },
+  { label: 'CRM for Sales Teams', href: '/crm-for-sales-teams/' },
+  { label: 'CRM for Service Businesses', href: '/crm-for-service-businesses/' },
+  { label: 'Manufacturing CRM', href: '/manufacturing-crm/' },
+  { label: 'Retail and Distribution CRM', href: '/retail-and-distribution-crm/' },
+  { label: 'Healthcare CRM', href: '/healthcare-crm/' },
+  { label: 'Education CRM', href: '/education-crm/' },
+  { label: 'Real Estate CRM', href: '/real-estate-crm/' },
   { label: 'Travel and Tourism CRM', href: '/travel-crm/' },
   { label: 'Training Institutes CRM', href: '/multi-center-training-institutes-crm/' },
 ]
@@ -105,11 +107,11 @@ const smallBusinessLinks = SMALL_BUSINESS_SLUGS_ORDERED.map((slug) => {
   return { label: titleCase(p.keyword), href: `/${slug}/` }
 }).filter(Boolean)
 
-const manufacturingLinks = manufacturingPageSlugs.map((slug) => {
-  const p = manufacturingPages[slug]
-  if (!p) return null
-  return { label: titleCase(p.keyword), href: `/${slug}/` }
-}).filter(Boolean)
+// const manufacturingLinks = manufacturingPageSlugs.map((slug) => {
+//   const p = manufacturingPages[slug]
+//   if (!p) return null
+//   return { label: titleCase(p.keyword), href: `/${slug}/` }
+// }).filter(Boolean)
 
 // Pill colors are 4 shades of the brand navy family (see KeywordCloud.module.css
 // for the hex values). Kept inside the palette instead of inventing new hues.
@@ -118,7 +120,7 @@ const GROUPS = [
   { key: 'travel', pill: 'Travel CRM Software', color: 'navy', links: travelLinks },
   { key: 'carStudio', pill: 'Car Detailing CRM', color: 'navySoft', links: carStudioLinks },
   { key: 'smallBusiness', pill: 'Small Business CRM', color: 'navyBright', links: smallBusinessLinks },
-  { key: 'manufacturing', pill: 'Manufacturing CRM', color: 'navySoft', links: manufacturingLinks },
+  // { key: 'manufacturing', pill: 'Manufacturing CRM', color: 'navySoft', links: manufacturingLinks },
   { key: 'industries', pill: 'CRM by Industry', color: 'navyDeep', links: INDUSTRY_LINKS },
   { key: 'products', pill: 'Explore NNC Digital', color: 'navy', links: PRODUCT_LINKS },
 ]

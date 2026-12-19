@@ -747,7 +747,7 @@ export const travelPages = {
 
   // -------------------------------------------------------------------------
   'tour-operator-crm': {
-    keyword: 'tour operator crm software',
+    keyword: 'tour operator crm',
     angle: 'Tour operator economics: packages, bookings, payments, trip profitability.',
     // metaTitle + metaDescription per the SEO brief (primary keyword is now
     // "Tour Operator CRM Software"). Page self-canonicalizes.

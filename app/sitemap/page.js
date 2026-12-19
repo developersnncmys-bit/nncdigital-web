@@ -9,6 +9,7 @@ import styles from './sitemap.module.css'
 export const metadata = {
   title: 'Site Map | NNC CRM',
   description: 'All pages on the NNC CRM website.',
+  alternates: { canonical: '/sitemap/' },
 }
 
 const label = (cat, slug) => CATEGORIES[cat][slug].breadcrumb.at(-1).label

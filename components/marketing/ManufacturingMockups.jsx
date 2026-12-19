@@ -3,6 +3,9 @@
 // chrome, four tab-sized mockups (enquiries, orders, dispatch, billing)
 // and one hero-sized full dashboard.
 
+import AnimatedNumber from './AnimatedNumber'
+import anim from './MockupAnimations.module.css'
+
 const COLORS = {
   ink: '#0f172a',
   muted: '#64748b',
@@ -47,16 +50,19 @@ function Frame({ title, badge, children }) {
         </span>
         <span style={{ marginLeft: 6, fontSize: 12, color: COLORS.muted, fontWeight: 500 }}>{title}</span>
         {badge && (
-          <span style={{
+          <span className={anim.liveBadge} style={{
             marginLeft: 'auto',
             fontSize: 10,
             fontWeight: 600,
             color: '#fff',
             background: COLORS.navy,
-            padding: '3px 8px',
+            padding: '3px 10px',
             borderRadius: 999,
             letterSpacing: 0.3,
-          }}>{badge}</span>
+          }}>
+            <span className={anim.liveDot} aria-hidden="true" />
+            {badge}
+          </span>
         )}
       </div>
       <div style={{ padding: '18px 20px', flex: 1, display: 'flex', flexDirection: 'column' }}>{children}</div>
@@ -303,16 +309,21 @@ function ManufacturingDashboard() {
           <div style={{ fontSize: 11, fontWeight: 700, color: COLORS.ink, marginBottom: 10 }}>
             Monthly Revenue Trend
           </div>
-          <div style={{ flex: 1, display: 'flex', alignItems: 'flex-end', gap: 4 }}>
-            {[62, 48, 71, 55, 83, 69, 92, 78, 88, 95, 102, 118].map((h, i) => (
-              <div key={i} style={{
-                flex: 1,
-                height: `${h}%`,
-                background: i === 11 ? COLORS.navy : i >= 9 ? COLORS.navyDeep : COLORS.line,
-                borderRadius: 4,
-                opacity: i === 11 ? 1 : 0.85,
-              }} />
-            ))}
+          <div style={{ flex: 1, display: 'flex', alignItems: 'flex-end', gap: 4, minHeight: 0 }}>
+            {(() => {
+              const bars = [62, 48, 71, 55, 83, 69, 92, 78, 88, 95, 102, 118]
+              const peak = Math.max(...bars)
+              return bars.map((h, i) => (
+                <div key={i} className={anim.bar} style={{
+                  flex: 1,
+                  height: `${(h / peak) * 95}%`,
+                  background: i === 11 ? COLORS.navy : i >= 9 ? COLORS.navyDeep : COLORS.line,
+                  borderRadius: 4,
+                  opacity: i === 11 ? 1 : 0.85,
+                  animationDelay: `${i * 45}ms`,
+                }} />
+              ))
+            })()}
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 9, color: COLORS.muted, marginTop: 6 }}>
             <span>Jan</span><span>Dec</span>
@@ -340,7 +351,7 @@ function ManufacturingDashboard() {
                   <span style={{ color: COLORS.ink, fontWeight: 700 }}>{s.value}</span>
                 </div>
                 <div style={{ height: 6, borderRadius: 3, background: COLORS.line, overflow: 'hidden' }}>
-                  <div style={{ width: `${(s.value / 12) * 100}%`, height: '100%', background: s.color, borderRadius: 3 }} />
+                  <div className={anim.pipelineBar} style={{ width: `${(s.value / 12) * 100}%`, height: '100%', background: s.color, borderRadius: 3, animationDelay: `${300 + i * 120}ms` }} />
                 </div>
               </div>
             ))}
@@ -364,29 +375,33 @@ function Kpi({ label, value, tone }) {
       borderRadius: 10,
     }}>
       <div style={{ fontSize: 10, color: COLORS.muted, letterSpacing: 0.3, textTransform: 'uppercase', fontWeight: 600 }}>{label}</div>
-      <div style={{ fontSize: 18, fontWeight: 800, color: tone || COLORS.ink, marginTop: 2 }}>{value}</div>
+      <div style={{ fontSize: 18, fontWeight: 800, color: tone || COLORS.ink, marginTop: 2 }}>
+        <AnimatedNumber>{value}</AnimatedNumber>
+      </div>
     </div>
   )
 }
 
-function Pill({ color, label, solid }) {
+function Pill({ color, label }) {
+  // Professional soft-pill style used everywhere. Tinted background + colored
+  // text + small accent dot. No saturated solids — keeps the dashboard readable
+  // without pulling the eye.
   return (
     <span style={{
       display: 'inline-flex',
       alignItems: 'center',
       gap: 5,
       fontSize: 10,
-      fontWeight: 700,
-      padding: '3px 9px',
-      borderRadius: 999,
-      color: solid ? '#fff' : color,
-      background: solid ? color : `${color}22`,
-      border: solid ? 'none' : `1px solid ${color}44`,
+      fontWeight: 600,
+      padding: '3px 8px',
+      borderRadius: 6,
+      color,
+      background: `${color}14`,
       whiteSpace: 'nowrap',
       width: 'fit-content',
-      letterSpacing: 0.2,
+      letterSpacing: 0.1,
     }}>
-      {!solid && <span style={{ width: 6, height: 6, borderRadius: '50%', background: color }} />}
+      <span style={{ width: 5, height: 5, borderRadius: '50%', background: color }} />
       {label}
     </span>
   )

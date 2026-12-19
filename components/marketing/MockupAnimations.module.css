@@ -1,0 +1,102 @@
+/* ============================================================
+   Mockup dashboard animations — shared by ManufacturingMockups
+   and IndustryCrmMockups. Pure-CSS keyframes, no JS required
+   except for the number count-up (handled by AnimatedNumber.jsx).
+   ============================================================ */
+
+/* ---------- LIVE badge: text subtly pulses ---------- */
+@keyframes liveBadgePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+.liveBadge {
+  animation: liveBadgePulse 2.4s ease-in-out infinite;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+/* ---------- LIVE badge: dot has outward ripple ---------- */
+@keyframes liveDotRipple {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(3); opacity: 0; }
+  100% { transform: scale(3); opacity: 0; }
+}
+@keyframes liveDotCore {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.liveDot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: liveDotCore 1.6s ease-in-out infinite;
+}
+.liveDot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  animation: liveDotRipple 1.6s ease-out infinite;
+}
+
+/* ---------- Bar chart: grow up from bottom on mount ---------- */
+@keyframes barGrow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.bar {
+  transform-origin: bottom;
+  animation: barGrow 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ---------- Pipeline / aging bars: grow in from the left ---------- */
+@keyframes pipelineGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.pipelineBar {
+  transform-origin: left;
+  animation: pipelineGrow 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.2s;
+}
+
+/* ---------- Chat bubble entry: slide up + fade in ---------- */
+@keyframes chatBubbleIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chatBubble {
+  animation: chatBubbleIn 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ---------- Typing indicator: three dots that bounce ---------- */
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30%           { transform: translateY(-3px); opacity: 1; }
+}
+
+.typingDots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+.typingDots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #64748b;
+  animation: typingDot 1.1s ease-in-out infinite;
+}
+.typingDots span:nth-child(2) { animation-delay: 0.15s; }
+.typingDots span:nth-child(3) { animation-delay: 0.3s; }
